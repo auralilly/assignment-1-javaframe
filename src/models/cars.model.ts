@@ -13,5 +13,5 @@ const CarSchema = new Schema({
   year: { type: Number, required: true },   // e.g. 2020
   reviews: [ReviewSchema],                  // related data
 });
-
+//found reason i forgot the comma on year. the error came back after refresh.
 export default model("Car", CarSchema);
