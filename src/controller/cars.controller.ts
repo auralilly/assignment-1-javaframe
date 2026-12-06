@@ -34,3 +34,20 @@ export const deleteCar = async (req: Request, res: Response) => {
   await Car.findByIdAndDelete(req.params.id);
   res.json({ message: "Car deleted" });
 };
+// ADD CHILD DATA 
+export const addReview = async (req: Request, res: Response) => {
+  try {
+    const car = await Car.findById(req.params.id);
+    if (!car) {
+      return res.status(404).json({ error: "Car not found" });
+    }
+
+    // push nested review from req.body
+    car.reviews.push(req.body); // e.g. { rating, comment }
+    await car.save();
+
+    res.status(201).json(car);
+  } catch (err) {
+    res.status(400).json({ error: err });
+  }
+};
