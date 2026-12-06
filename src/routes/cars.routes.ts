@@ -4,7 +4,8 @@ import {
   getCars,
   getCar,
   updateCar,
-  deleteCar
+  deleteCar,
+  addReview,
 } from "../controller/cars.controller";
 
 const router = Router();
@@ -14,5 +15,7 @@ router.get("/", getCars);
 router.get("/:id", getCar);
 router.put("/:id", updateCar);
 router.delete("/:id", deleteCar);
+// child data
+router.post("/:id/reviews", addReview);
 
 export default router;
